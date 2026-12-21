@@ -212,8 +212,18 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,106,0,.18),transparent 45%)}
 .card:hover::before{opacity:1}
 .card:hover{border-color:rgba(255,106,0,.35)}
-.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,106,0,.14);border:1px solid rgba(255,106,0,.35);color:var(--orange2);transform:translateZ(40px)}
-.ic svg{width:26px;height:26px}
+.ic{position:relative;width:62px;height:62px;border-radius:19px;display:grid;place-items:center;color:#fff;overflow:hidden;background:linear-gradient(140deg,#ffb04a,#ff6a00 45%,#e83a00);box-shadow:0 14px 34px -12px rgba(255,106,0,.95),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.18);transform:translateZ(50px);animation:icfloat 5s ease-in-out infinite;animation-delay:calc(var(--d,0)*-1.2s)}
+.ic.b{background:linear-gradient(140deg,#8fd0ff,#2f8be0 45%,#1756a8);box-shadow:0 14px 34px -12px rgba(74,163,232,.95),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.18)}
+.ic.g{background:linear-gradient(140deg,#7ff0b0,#1eb85a 45%,#0e7a3a);box-shadow:0 14px 34px -12px rgba(30,184,90,.95),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.18)}
+.ic.y{background:linear-gradient(140deg,#ffe08a,#ffb400 45%,#e07b00);box-shadow:0 14px 34px -12px rgba(255,180,0,.95),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.18)}
+.ic::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:120% 0;animation:shine 4.5s ease-in-out infinite;animation-delay:calc(var(--d,0)*.7s)}
+.ic::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.12))}
+.ic svg{position:relative;z-index:1;width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .ic svg{transform:scale(1.15) rotate(-8deg)}
+.card:hover .ic{animation-play-state:paused}
+@keyframes icfloat{0%,100%{transform:translateZ(50px) translateY(0) rotate(0)}50%{transform:translateZ(50px) translateY(-6px) rotate(-3deg)}}
+@keyframes shine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.plan .ic{margin-bottom:18px}
 .ticks{margin-top:16px;display:grid;gap:8px;color:#c9d6ea;font-size:.95rem}
 .ticks li{display:flex;gap:9px}
 .ticks li::before{content:"✓";color:var(--orange2);font-weight:800}
@@ -477,19 +487,19 @@ footer a:hover{color:#fff}
       <a class="btn btn-g rv" href="#orcamento">Montar meu plano <span class="arrow">→</span></a>
     </div>
     <div class="g4">
-      <article class="card tilt rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg></div>
+      <article class="card tilt rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></div>
         <h3>Condomínios &amp; administradoras</h3><p>Para síndicos e administradoras que precisam prestar contas em assembleia com documento, não com promessa.</p>
         <ul class="ticks"><li>Checklist por bloco e área comum</li><li>Relatório mensal consolidado</li><li>Prioridade em emergências</li></ul>
         <a class="more" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Sou%20de%20condom%C3%ADnio%2Fadministradora%20e%20quero%20proposta%20de%20contrato." target="_blank" rel="noopener">Proposta para condomínio →</a></article>
-      <article class="card tilt rv" style="--d:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v6M9 9h6"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></div>
+      <article class="card tilt rv" style="--d:1"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
         <h3>Clínicas &amp; hospitais</h3><p>Ambientes que não podem parar e onde PMOC, elétrica estável e registro são exigência, não diferencial.</p>
         <ul class="ticks"><li>PMOC conforme Lei 13.589/2018</li><li>Termografia de quadros críticos</li><li>Rotina fora do horário de pico</li></ul>
         <a class="more" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Sou%20de%20cl%C3%ADnica%2Fhospital%20e%20quero%20proposta%20de%20manuten%C3%A7%C3%A3o." target="_blank" rel="noopener">Proposta para clínica →</a></article>
-      <article class="card tilt rv" style="--d:2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1-5H5zM4 9v11h16V9M9 20v-6h6v6"/></svg></div>
+      <article class="card tilt rv" style="--d:2"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></div>
         <h3>Lojas &amp; redes varejistas</h3><p>Loja fechada por falha elétrica ou ar-condicionado é venda perdida. Preventiva programada evita o fechamento.</p>
         <ul class="ticks"><li>Atendimento multi-loja na Serra</li><li>Climatização e elétrica em um contrato</li><li>Faturamento mensal consolidado</li></ul>
         <a class="more" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Tenho%20loja%2Frede%20varejista%20e%20quero%20proposta%20de%20contrato." target="_blank" rel="noopener">Proposta para loja →</a></article>
-      <article class="card tilt rv" style="--d:3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 3v11"/></svg></div>
+      <article class="card tilt rv" style="--d:3"><div class="ic y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></svg></div>
         <h3>Indústrias &amp; empresas</h3><p>Para quem tem infraestrutura própria e precisa de um responsável técnico, não de um rodízio de terceiros.</p>
         <ul class="ticks"><li>NR-10 e NBR 5410 na execução</li><li>Termografia periódica com laudo</li><li>Histórico completo da instalação</li></ul>
         <a class="more" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Sou%20de%20ind%C3%BAstria%2Fempresa%20e%20quero%20proposta%20de%20facilities." target="_blank" rel="noopener">Proposta industrial →</a></article>
@@ -572,9 +582,9 @@ footer a:hover{color:#fff}
       <p class="lead rv">Em vez de apagar incêndio a cada falha, sua empresa ou condomínio passa a ter rotina preventiva programada, registro de tudo que foi feito e responsável técnico com prazo definido em contrato.</p></div>
       <span class="badge-top rv">Valor sob consulta · após vistoria técnica</span></div>
     <div class="plans">
-      <article class="card plan tilt rv"><span class="n">PLANO 1</span><h3>Preventiva programada</h3><p>Calendário de visitas com checklist por sistema: quadros elétricos, bombas, iluminação de áreas comuns, registros e pontos críticos. Problema pequeno é corrigido antes de virar emergência. Inclui relatório fotográfico de cada visita.</p></article>
-      <article class="card plan tilt rv" style="--d:1"><span class="n">PLANO 2</span><h3>PMOC + termografia periódica</h3><p>PMOC do ar-condicionado exigido pela Lei nº 13.589/2018 para ambientes climatizados de uso coletivo — limpeza, inspeção e registro em dia — combinado com inspeção termográfica FLIR de quadros e conexões, com laudo e imagens térmicas.</p></article>
-      <article class="card plan tilt rv" style="--d:2"><span class="n">PLANO 3</span><h3>Corretiva e emergencial com SLA</h3><p>Cliente de plano tem canal direto no WhatsApp e SLA definido em contrato: prazo máximo de resposta e de atendimento para emergências elétricas e hidráulicas, com prioridade sobre chamados avulsos. Contrato formal e nota fiscal, com faturamento para empresas.</p></article>
+      <article class="card plan tilt rv"><div class="ic" style="--d:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div><span class="n">PLANO 1</span><h3>Preventiva programada</h3><p>Calendário de visitas com checklist por sistema: quadros elétricos, bombas, iluminação de áreas comuns, registros e pontos críticos. Problema pequeno é corrigido antes de virar emergência. Inclui relatório fotográfico de cada visita.</p></article>
+      <article class="card plan tilt rv" style="--d:1"><div class="ic b" style="--d:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/><path d="M12 9v7"/></svg></div><span class="n">PLANO 2</span><h3>PMOC + termografia periódica</h3><p>PMOC do ar-condicionado exigido pela Lei nº 13.589/2018 para ambientes climatizados de uso coletivo — limpeza, inspeção e registro em dia — combinado com inspeção termográfica FLIR de quadros e conexões, com laudo e imagens térmicas.</p></article>
+      <article class="card plan tilt rv" style="--d:2"><div class="ic y" style="--d:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1-1v-1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1a1 1 0 0 0 1 1z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.93 4.93l.71.71"/></svg></div><span class="n">PLANO 3</span><h3>Corretiva e emergencial com SLA</h3><p>Cliente de plano tem canal direto no WhatsApp e SLA definido em contrato: prazo máximo de resposta e de atendimento para emergências elétricas e hidráulicas, com prioridade sobre chamados avulsos. Contrato formal e nota fiscal, com faturamento para empresas.</p></article>
     </div>
     <h3 class="rv" style="margin-top:56px;font-size:1.5rem">Escopo por sistema — o que o contrato cobre</h3>
     <p class="lead rv">Escopo fechado por sistema, com checklist próprio, frequência definida em contrato e registro em relatório. É assim que as grandes operadoras de facilities trabalham — mesmo padrão, em escala local.</p>

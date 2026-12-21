@@ -1,5 +1,5 @@
 // Cena 3D do topo: logo SOS Home (casa sobre placa laranja) com varredura
-// térmica, anéis e cartões de serviço em órbita, partículas e paralaxe.
+// térmica, anéis e ícones 3D de serviço em órbita, partículas e paralaxe.
 // Pausa fora da tela; com "menos movimento" desenha um quadro só.
 import * as THREE from './vendor/three.module.min.js';
 
@@ -15,38 +15,6 @@ function roundedRect(w, h, r) {
   s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
   s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
   return s;
-}
-
-// Traço com pontas arredondadas (como stroke-linecap: round) entre dois pontos.
-function stroke(a, b, radius, mat) {
-  const va = new THREE.Vector3(a[0], a[1], 0), vb = new THREE.Vector3(b[0], b[1], 0);
-  const len = va.distanceTo(vb);
-  const m = new THREE.Mesh(new THREE.CapsuleGeometry(radius, len, 6, 16), mat);
-  m.position.copy(va).add(vb).multiplyScalar(0.5);
-  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
-  return m;
-}
-
-function cardTexture(title, line, accent) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 300;
-  const g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 512, 300);
-  grad.addColorStop(0, 'rgba(12,42,77,0.94)');
-  grad.addColorStop(1, 'rgba(5,14,26,0.94)');
-  g.fillStyle = grad;
-  g.beginPath(); g.roundRect(4, 4, 504, 292, 34); g.fill();
-  g.strokeStyle = accent; g.lineWidth = 4; g.stroke();
-  g.fillStyle = accent; g.beginPath(); g.arc(58, 62, 15, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#E9F0F8'; g.font = 'bold 40px Sora, Manrope, system-ui, sans-serif'; g.fillText(title, 88, 76);
-  g.fillStyle = '#A3B6C9'; g.font = '30px Manrope, system-ui, sans-serif'; g.fillText(line, 42, 150);
-  g.fillStyle = 'rgba(163,182,201,0.22)'; g.beginPath(); g.roundRect(42, 190, 428, 16, 8); g.fill();
-  g.fillStyle = accent; g.beginPath(); g.roundRect(42, 190, 310, 16, 8); g.fill();
-  g.fillStyle = 'rgba(163,182,201,0.22)'; g.beginPath(); g.roundRect(42, 228, 250, 16, 8); g.fill();
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
 }
 
 function gradientTexture(stops, w = 4, h = 256) {
@@ -91,17 +59,18 @@ export function mountHero(host) {
   tileGeo.center();
   logo.add(new THREE.Mesh(tileGeo, tileMat));
 
-  const houseMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.2, roughness: 0.25, emissive: 0x222222 });
-  const house = new THREE.Group();
-  const S = 0.075; // coordenadas do favicon (64x64) para a cena
-  const P = (x, y) => [(x - 32) * S, (31.5 - y) * S];
-  const lines = [
-    [P(12, 31), P(32, 15)], [P(32, 15), P(52, 31)],          // telhado
-    [P(18, 28), P(18, 48)], [P(18, 48), P(46, 48)], [P(46, 48), P(46, 28)], // paredes
-    [P(28, 48), P(28, 37)], [P(28, 37), P(36, 37)], [P(36, 37), P(36, 48)], // porta
-  ];
-  lines.forEach(([a, b]) => house.add(stroke(a, b, 0.19, houseMat)));
-  house.position.z = 0.32;
+  // Casa sólida, branca e brilhante (silhueta da logo com porta e janela redonda)
+  const houseMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.05, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x1a1a1a });
+  const hs = new THREE.Shape();
+  [[-1.45, 0.05], [0, 1.3], [1.45, 0.05], [1.08, 0.05], [1.08, -1.12], [0.32, -1.12], [0.32, -0.38], [-0.32, -0.38], [-0.32, -1.12], [-1.08, -1.12], [-1.08, 0.05]]
+    .forEach(([x, y], i) => (i ? hs.lineTo(x, y) : hs.moveTo(x, y)));
+  hs.closePath();
+  const win = new THREE.Path(); win.absarc(0, 0.38, 0.2, 0, Math.PI * 2, true); hs.holes.push(win);
+  const houseGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.07, bevelSegments: 6, curveSegments: 24 });
+  houseGeo.center();
+  const house = new THREE.Mesh(houseGeo, houseMat);
+  house.scale.setScalar(0.78);
+  house.position.set(0, 0.04, 0.42);
   logo.add(house);
 
   // Varredura térmica (lembra a termografia) passando pela placa
@@ -136,23 +105,55 @@ export function mountHero(host) {
     rings.push(mesh); scene.add(mesh);
   });
 
-  // Cartões de serviço em órbita
-  const cards = [
-    cardTexture('PMOC', 'Lei 13.589 em dia', '#4AA3E8'),
-    cardTexture('Termografia', 'FLIR com laudo', '#FF6A00'),
-    cardTexture('Relatório', 'Antes · durante · depois', '#1EB85A'),
-    cardTexture('NR-10 · NR-35', 'Execução segura', '#FFB400'),
+  // Ícones 3D de serviço em órbita: raio (elétrica), gota (hidráulica), floco (climatização), engrenagem (manutenção)
+  const icon = (color, emissive) => new THREE.MeshPhysicalMaterial({ color, metalness: 0.35, roughness: 0.2, clearcoat: 1, emissive, emissiveIntensity: 0.55 });
+  const ext = (shape, depth = 0.16) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 4, curveSegments: 20 }); g.center(); return g; };
+  const bolt = new THREE.Shape();
+  [[0.12, 0.55], [-0.28, -0.04], [0.0, -0.04], [-0.12, -0.55], [0.3, 0.08], [0.02, 0.08]].forEach(([x, y], i) => (i ? bolt.lineTo(x, y) : bolt.moveTo(x, y)));
+  const dropPts = [];
+  for (let i = 0; i <= 24; i++) { const t = i / 24, a = t * Math.PI; dropPts.push(new THREE.Vector2(Math.sin(a) * 0.32 * Math.pow(1 - t * 0.55, 1.6) + 0.0001, 0.42 - t * 0.85 + Math.pow(t, 3) * 0.12)); }
+  const gear = new THREE.Shape();
+  for (let i = 0; i < 16; i++) { const r = i % 2 ? 0.34 : 0.46, a0 = (i / 16) * Math.PI * 2, a1 = ((i + 1) / 16) * Math.PI * 2; if (!i) gear.moveTo(Math.cos(a0) * r, Math.sin(a0) * r); gear.lineTo(Math.cos(a0) * r, Math.sin(a0) * r); gear.lineTo(Math.cos(a1) * r, Math.sin(a1) * r); }
+  const gh = new THREE.Path(); gh.absarc(0, 0, 0.15, 0, Math.PI * 2, true); gear.holes.push(gh);
+  const snow = new THREE.Group();
+  const snowMat = icon(0x9fe3ff, 0x0b4a6b);
+  for (let k = 0; k < 3; k++) {
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.86, 4, 10), snowMat); arm.rotation.z = (k * Math.PI) / 3; snow.add(arm);
+    [-1, 1].forEach((sg) => [0.28].forEach((d) => {
+      [-1, 1].forEach((side) => {
+        const tw = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 4, 8), snowMat);
+        const ang = (k * Math.PI) / 3 + Math.PI / 2;
+        tw.position.set(Math.cos(ang) * d * sg, Math.sin(ang) * d * sg, 0);
+        tw.rotation.z = (k * Math.PI) / 3 + side * 0.7;
+        tw.position.x += Math.cos(ang + side * 0.7) * 0.02;
+        snow.add(tw);
+      });
+    }));
+  }
+  const icons = [
+    new THREE.Mesh(ext(bolt), icon(0xffd23a, 0x8a5200)),
+    new THREE.Mesh(new THREE.LatheGeometry(dropPts, 40), icon(0x6cc0ff, 0x1a5fa8)),
+    snow,
+    new THREE.Mesh(ext(gear, 0.14), icon(0xff7a1a, 0x5a1d00)),
   ];
   const orbit = new THREE.Group();
-  cards.forEach((tex, i) => {
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.7, 1),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }),
-    );
-    mesh.userData = { a: (i / cards.length) * Math.PI * 2, r: 3.45, y: i % 2 ? 0.95 : -0.85, speed: 0.17 + i * 0.015 };
-    orbit.add(mesh);
+  const glowTex = new THREE.CanvasTexture(haloCanvas);
+  icons.forEach((m, i) => {
+    const g = new THREE.Group();
+    g.add(m);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.6 }));
+    glow.scale.set(1.8, 1.8, 1); glow.position.z = -0.2; g.add(glow);
+    g.scale.setScalar(1.45);
+    g.userData = { a: (i / icons.length) * Math.PI * 2, r: 3.3, y: i % 2 ? 0.95 : -0.85, speed: 0.22, mesh: m, spin: 0.8 + i * 0.25 };
+    orbit.add(g);
   });
   scene.add(orbit);
+
+  // Ondas de sinal saindo da logo
+  const waves = [0, 1, 2].map(() => {
+    const w = new THREE.Mesh(new THREE.RingGeometry(0.98, 1, 96), new THREE.MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    w.position.z = -0.3; scene.add(w); return w;
+  });
 
   // Partículas
   const N = 900;
@@ -197,12 +198,16 @@ export function mountHero(host) {
     logo.position.y = Math.sin(t * 0.9) * 0.12;
     scan.position.y = Math.sin(t * 0.9) * 1.25;
     scan.material.opacity = 0.65 + Math.sin(t * 2.2) * 0.25;
+    waves.forEach((w, i) => { const p = ((t * 0.35 + i / 3) % 1); w.scale.setScalar(1.7 + p * 2.1); w.material.opacity = (1 - p) * 0.38; w.position.y = logo.position.y; });
+    logo.rotation.z = Math.sin(t * 0.7) * 0.05;
     halo.material.opacity = 0.75 + Math.sin(t * 1.3) * 0.2;
     rings.forEach((m, i) => { m.rotation.z = t * (0.08 + i * 0.05) * (i % 2 ? -1 : 1); });
     orbit.children.forEach((c) => {
       const d = c.userData, a = d.a + t * d.speed;
-      c.position.set(Math.cos(a) * d.r, d.y + Math.sin(t + d.a) * 0.15, Math.sin(a) * d.r * 0.55);
-      c.lookAt(camera.position);
+      c.position.set(Math.cos(a) * d.r, d.y + Math.sin(t * 1.4 + d.a) * 0.25, Math.sin(a) * d.r * 0.55);
+      d.mesh.rotation.y = Math.sin(t * d.spin) * 0.8;
+      d.mesh.rotation.z = Math.sin(t * 0.9 + d.a) * 0.25;
+      d.mesh.rotation.x = Math.sin(t + d.a) * 0.4;
     });
     points.rotation.y = t * 0.02;
     const arr = pGeo.attributes.position.array;
