@@ -171,9 +171,19 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .b2{width:560px;height:560px;right:-200px;top:30%;background:rgba(74,163,232,.14);animation:float 17s ease-in-out infinite reverse}
 @keyframes float{50%{transform:translate(60px,40px) scale(1.1)}}
 .gridbg{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 72%)}
-#hero3d{position:absolute;left:0;right:0;top:56px;height:50svh;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+#hero3d{position:absolute;left:0;right:0;top:56px;height:52svh;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 74%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 74%,transparent)}
+#hero3d canvas{position:absolute;inset:0}
+.holo{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;transition:opacity .4s;z-index:2}
+.holo i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--hc);box-shadow:0 0 0 4px color-mix(in srgb,var(--hc) 30%,transparent),0 0 18px var(--hc)}
+.holo.pulse i{animation:hpulse 1.6s infinite}
+@keyframes hpulse{70%{box-shadow:0 0 0 14px transparent,0 0 18px var(--hc)}}
+.holo span{position:absolute;left:18px;bottom:16px;white-space:nowrap;padding:8px 12px 8px 12px;border-radius:12px;background:rgba(5,14,26,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--hc) 55%,transparent);color:#a3b6c9;font:600 .72rem/1.25 Manrope,sans-serif;box-shadow:0 8px 24px -10px rgba(0,0,0,.8)}
+.holo span::before{content:"";position:absolute;left:-12px;bottom:-12px;width:14px;height:14px;border-left:1px solid var(--hc);border-bottom:1px solid var(--hc);transform:skewX(-35deg);transform-origin:bottom left;opacity:.8}
+.holo b{display:block;color:#fff;font:800 .8rem Sora,sans-serif}
+.holo-o{--hc:#ff6a00}.holo-b{--hc:#4aa3e8}.holo-g{--hc:#1eb85a}.holo-y{--hc:#ffb400}
+@media(max-width:700px){.holo.wide{display:none}.holo span{font-size:.66rem}.holo b{font-size:.72rem}}
 #hero3d[data-fallback]{background:radial-gradient(circle at 50% 50%,rgba(255,106,0,.35),transparent 60%)}
-@media(min-width:1021px){#hero3d{top:0;bottom:0;height:auto;left:46%;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}}
+@media(min-width:1021px){#hero3d{top:0;bottom:0;height:auto;left:44%;-webkit-mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(to bottom,transparent,#000 14%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(to bottom,transparent,#000 14%,#000 82%,transparent);mask-composite:intersect}}
 .hero .wrap{position:relative;width:100%}
 .hero-txt{max-width:600px;padding-top:42svh}
 @media(min-width:1021px){.hero-txt{padding-top:0}}
