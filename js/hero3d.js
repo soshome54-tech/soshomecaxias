@@ -60,25 +60,50 @@ function glowTexture(rgb) {
   return new THREE.CanvasTexture(c);
 }
 
-// Letreiro luminoso da SOS Home (logo + nome), para o topo do prédio
-function signTexture() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+// Letreiro retroiluminado (halo-lit) da SOS Home: letras-caixa escuras com a luz
+// saindo por trás e "lavando" a parede. Duas camadas: o halo (atrás) e as faces.
+const SIGN_W = 2048, SIGN_H = 512;
+function drawSign(g, mode) {
+  g.clearRect(0, 0, SIGN_W, SIGN_H);
+  g.font = '800 260px Sora, Manrope, system-ui, sans-serif';
+  g.textBaseline = 'middle';
+  const wS = g.measureText('SOS').width, gap = 70, wH = g.measureText('HOME').width;
+  const logo = 300, total = logo + 80 + wS + gap + wH;
+  let x = (SIGN_W - total) / 2; const y = 270;
+  const house = () => {
+    g.beginPath(); g.roundRect(x, y - logo / 2, logo, logo, 78);
+    if (mode === 'halo') { g.fill(); return; }
+    g.fill(); g.stroke();
+    g.save(); g.strokeStyle = mode === 'face' ? '#ffb070' : '#fff'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round';
+    const cx = x + logo / 2, cy = y + 6;
+    g.beginPath(); g.moveTo(cx - 92, cy - 4); g.lineTo(cx, cy - 84); g.lineTo(cx + 92, cy - 4); g.stroke();
+    g.beginPath(); g.moveTo(cx - 64, cy - 22); g.lineTo(cx - 64, cy + 86); g.lineTo(cx + 64, cy + 86); g.lineTo(cx + 64, cy - 22); g.stroke();
+    g.beginPath(); g.moveTo(cx - 22, cy + 86); g.lineTo(cx - 22, cy + 30); g.lineTo(cx + 22, cy + 30); g.lineTo(cx + 22, cy + 86); g.stroke();
+    g.restore();
+  };
+  if (mode === 'halo') {
+    // luz de LED refletida na parede: vários passes de desfoque, quente no centro
+    [[110, 'rgba(255,90,0,0.7)'], [110, 'rgba(255,90,0,0.7)'], [50, 'rgba(255,130,30,0.9)'], [18, 'rgba(255,200,120,1)']].forEach(([blur, col]) => {
+      g.shadowColor = col; g.shadowBlur = blur; g.fillStyle = col;
+      house(); g.fillText('SOS', x + logo + 80, y); g.fillText('HOME', x + logo + 80 + wS + gap, y);
+    });
+    g.shadowBlur = 0; return;
+  }
+  // faces das letras: metal escuro escovado com filete de luz na borda
+  const grd = g.createLinearGradient(0, y - 150, 0, y + 150);
+  grd.addColorStop(0, '#24344a'); grd.addColorStop(0.5, '#0e1826'); grd.addColorStop(1, '#070d16');
+  g.fillStyle = grd; g.strokeStyle = 'rgba(255,170,90,0.85)'; g.lineWidth = 5;
+  house();
+  g.fillText('SOS', x + logo + 80, y); g.strokeText('SOS', x + logo + 80, y);
+  g.fillText('HOME', x + logo + 80 + wS + gap, y); g.strokeText('HOME', x + logo + 80 + wS + gap, y);
+}
+function signLayer(mode) {
+  const c = document.createElement('canvas'); c.width = SIGN_W; c.height = SIGN_H;
   const g = c.getContext('2d');
-  g.fillStyle = '#07182e'; g.beginPath(); g.roundRect(0, 0, 1024, 256, 36); g.fill();
-  g.strokeStyle = '#ff8a1e'; g.lineWidth = 8; g.stroke();
-  // logo: placa laranja com casa branca
-  g.fillStyle = '#ff6a00'; g.beginPath(); g.roundRect(40, 38, 180, 180, 46); g.fill();
-  g.strokeStyle = '#fff'; g.lineWidth = 17; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(74, 130); g.lineTo(130, 84); g.lineTo(186, 130); g.stroke();
-  g.beginPath(); g.moveTo(92, 120); g.lineTo(92, 186); g.lineTo(168, 186); g.lineTo(168, 120); g.stroke();
-  g.beginPath(); g.moveTo(118, 186); g.lineTo(118, 152); g.lineTo(142, 152); g.lineTo(142, 186); g.stroke();
-  g.fillStyle = '#ffffff'; g.font = '800 128px Sora, Manrope, system-ui, sans-serif'; g.textBaseline = 'middle';
-  g.fillText('SOS', 258, 122);
-  const w = g.measureText('SOS ').width;
-  g.fillStyle = '#ff8a1e'; g.fillText('HOME', 258 + w, 122);
-  g.fillStyle = '#a3b6c9'; g.font = '700 34px Manrope, system-ui, sans-serif';
-  g.fillText('FACILITIES · MANUTENÇÃO PREDIAL', 262, 206);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const paint = () => { drawSign(g, mode); t.needsUpdate = true; };
+  paint();
+  if (document.fonts) document.fonts.ready.then(paint); // redesenha com a fonte da marca
   return t;
 }
 
@@ -223,16 +248,27 @@ export function mountHero(host) {
   const flow = new THREE.Sprite(new THREE.SpriteMaterial({ map: flowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   flow.scale.set(0.3, 0.3, 1); world.add(flow);
 
-  // Letreiro "SOS HOME" no topo do prédio, de frente e de lado
-  const signTex = signTexture();
-  const signMat = new THREE.MeshBasicMaterial({ map: signTex, toneMapped: false });
-  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.575), signMat);
-  signFront.position.set(-0.55, 5.25, 0.62); world.add(signFront);
-  const signBack = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0x0b1b30, metalness: 0.7, roughness: 0.3 }));
-  signBack.position.set(-0.55, 5.25, 0.59); world.add(signBack);
-  [-1.5, 0.4].forEach((x) => { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.45, 0.05), signBack.material); leg.position.set(x, 4.98, 0.56); world.add(leg); });
-  const signGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('255,120,30'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 }));
-  signGlow.position.set(-0.55, 5.25, 0.5); signGlow.scale.set(4.2, 1.8, 1); world.add(signGlow);
+  // Letreiro "SOS HOME" retroiluminado no topo do prédio
+  const sign = new THREE.Group(); sign.position.set(-0.55, 5.35, 0.58); world.add(sign);
+  const SW = 2.9, SH = SW * SIGN_H / SIGN_W;
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x0a1626, metalness: 0.35, roughness: 0.55 });
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(SW + 0.16, SH + 0.1, 0.08), wallMat); wall.position.z = -0.06; sign.add(wall);
+  [-1.15, 0.05, 1.15].forEach((x) => { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.06), wallMat); leg.position.set(x, -SH / 2 - 0.3, -0.1); sign.add(leg); });
+  const haloMat = new THREE.MeshBasicMaterial({ map: signLayer('halo'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0 });
+  haloMat.color.setScalar(2.4);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), haloMat); halo.position.z = -0.012; sign.add(halo);
+  const faceMat = new THREE.MeshStandardMaterial({ map: signLayer('face'), transparent: true, alphaTest: 0.04, metalness: 0.6, roughness: 0.35, emissive: 0xff7a1a, emissiveIntensity: 0 });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), faceMat); face.position.z = 0.03; sign.add(face);
+  // luz que o letreiro joga no telhado e na fachada
+  const signLight = new THREE.PointLight(0xff7a1a, 0, 5, 1.6); signLight.position.set(0, -0.1, -0.25); sign.add(signLight);
+  const signGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('255,110,20'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+  signGlow.position.set(0, 0, -0.15); signGlow.scale.set(5.2, 2.0, 1); sign.add(signGlow);
+  // "liga" o letreiro: pisca como reator de LED e estabiliza
+  const signPower = (t) => {
+    if (t < 0.35) return 0;
+    if (t < 1.4) { const k = Math.floor(t * 14) % 5; return k === 1 || k === 3 ? 0.15 : 0.9; }
+    return 1;
+  };
 
   // Faixa com o nome girando em volta da base
   const bandTex = bandTexture();
@@ -336,7 +372,9 @@ export function mountHero(host) {
     });
     stars.rotation.y = t * 0.01;
     bandTex.offset.x = -t * 0.02;
-    signGlow.material.opacity = 0.42 + Math.sin(t * 1.6) * 0.12;
+    const pw = reduced ? 1 : signPower(t), breath = 0.92 + Math.sin(t * 1.3) * 0.08;
+    haloMat.opacity = pw * breath; signGlow.material.opacity = pw * 0.35 * breath;
+    signLight.intensity = pw * 9 * breath; faceMat.emissiveIntensity = pw * 0.05;
     flow.position.set(-2.5 + ((t * 0.6) % 1) * 1.0, 0.25, 1.15);
 
     composer.render();

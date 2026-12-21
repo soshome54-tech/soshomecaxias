@@ -195,7 +195,11 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .brand-mark{flex:none;width:clamp(58px,7vw,88px);height:clamp(58px,7vw,88px);border-radius:28%;background:linear-gradient(140deg,#ffb04a,#ff6a00 45%,#e83a00);display:grid;place-items:center;box-shadow:0 18px 44px -14px rgba(255,106,0,.95),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden;animation:icfloat 5s ease-in-out infinite}
 .brand-mark::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;animation:shine 4.5s ease-in-out infinite}
 .brand-mark svg{width:58%;height:58%;position:relative}
-.brand-name{display:block;font:800 clamp(3.2rem,8vw,6.2rem)/.95 Sora,sans-serif;letter-spacing:-.03em;color:#fff}
+.brand-name{display:block;font:800 clamp(3.2rem,8vw,6.2rem)/.95 Sora,sans-serif;letter-spacing:-.01em;color:#101c2c;text-shadow:0 0 1px #ffc890,0 0 2px rgba(255,200,140,.9),0 0 14px rgba(255,140,40,.95),0 0 34px rgba(255,106,0,.85),0 0 70px rgba(255,90,0,.6),0 0 120px rgba(255,80,0,.35);animation:signOn 1.6s .5s both,signBreath 5s 2.1s ease-in-out infinite}
+.brand-name .grad{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+@keyframes signOn{0%,12%{text-shadow:0 0 1px rgba(255,200,140,.25)}14%,22%{text-shadow:0 0 14px rgba(255,140,40,.9),0 0 50px rgba(255,106,0,.7)}24%,40%{text-shadow:0 0 1px rgba(255,200,140,.3)}42%,48%{text-shadow:0 0 14px rgba(255,140,40,.9),0 0 50px rgba(255,106,0,.7)}50%,58%{text-shadow:0 0 4px rgba(255,140,40,.3)}}
+@keyframes signBreath{50%{text-shadow:0 0 1px #ffc890,0 0 2px rgba(255,200,140,.9),0 0 12px rgba(255,140,40,.85),0 0 30px rgba(255,106,0,.75),0 0 60px rgba(255,90,0,.5),0 0 100px rgba(255,80,0,.28)}}
+@media(prefers-reduced-motion:reduce){.brand-name{animation:none}}
 .brand-sub{display:block;margin-top:18px;font:700 clamp(1.35rem,2.4vw,2rem)/1.2 Sora,sans-serif;color:#e9f0f8;max-width:22ch}
 .slogan{margin-top:14px;font:800 clamp(1.05rem,1.6vw,1.25rem) Sora,sans-serif;color:var(--orange2);letter-spacing:.01em}
 
