@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soshome54-tech.github.io/soshomecaxias/sitemap.xml
