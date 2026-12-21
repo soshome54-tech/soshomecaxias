@@ -60,6 +60,41 @@ function glowTexture(rgb) {
   return new THREE.CanvasTexture(c);
 }
 
+// Letreiro luminoso da SOS Home (logo + nome), para o topo do prédio
+function signTexture() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#07182e'; g.beginPath(); g.roundRect(0, 0, 1024, 256, 36); g.fill();
+  g.strokeStyle = '#ff8a1e'; g.lineWidth = 8; g.stroke();
+  // logo: placa laranja com casa branca
+  g.fillStyle = '#ff6a00'; g.beginPath(); g.roundRect(40, 38, 180, 180, 46); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 17; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(74, 130); g.lineTo(130, 84); g.lineTo(186, 130); g.stroke();
+  g.beginPath(); g.moveTo(92, 120); g.lineTo(92, 186); g.lineTo(168, 186); g.lineTo(168, 120); g.stroke();
+  g.beginPath(); g.moveTo(118, 186); g.lineTo(118, 152); g.lineTo(142, 152); g.lineTo(142, 186); g.stroke();
+  g.fillStyle = '#ffffff'; g.font = '800 128px Sora, Manrope, system-ui, sans-serif'; g.textBaseline = 'middle';
+  g.fillText('SOS', 258, 122);
+  const w = g.measureText('SOS ').width;
+  g.fillStyle = '#ff8a1e'; g.fillText('HOME', 258 + w, 122);
+  g.fillStyle = '#a3b6c9'; g.font = '700 34px Manrope, system-ui, sans-serif';
+  g.fillText('FACILITIES · MANUTENÇÃO PREDIAL', 262, 206);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+// Faixa com o nome girando em volta da base
+function bandTexture() {
+  const c = document.createElement('canvas'); c.width = 4096; c.height = 128;
+  const g = c.getContext('2d');
+  g.font = '800 64px Sora, Manrope, system-ui, sans-serif'; g.textBaseline = 'middle';
+  const txt = 'SOS HOME  •  MANUTENÇÃO PREDIAL  •  FACILITIES  •  CAXIAS DO SUL  •  ';
+  let x = 0;
+  while (x < 4096) { g.fillStyle = 'rgba(255,138,30,0.95)'; g.fillText(txt, x, 66); x += g.measureText(txt).width; }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
+  return t;
+}
+
 // Termografia: injeta no material uma faixa térmica que segue uScan (altura no mundo)
 function thermal(mat, uniforms) {
   mat.onBeforeCompile = (sh) => {
@@ -166,16 +201,16 @@ export function mountHero(host) {
   const condMat = new THREE.MeshStandardMaterial({ color: 0xd8e2ec, metalness: 0.4, roughness: 0.35 });
   const fanMat = new THREE.MeshBasicMaterial({ color: 0x4aa3e8 });
   [-1.05, -0.55, -0.05].forEach((x) => {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 0.36), condMat); b.position.set(x, 4.95, 0.1); world.add(b);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 0.36), condMat); b.position.set(x, 4.95, -0.45); world.add(b);
     const fan = new THREE.Group();
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.012, 6, 32), fanMat); ring.rotation.x = Math.PI / 2; fan.add(ring);
     for (let k = 0; k < 3; k++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.008, 0.05), fanMat); bl.rotation.y = (k * Math.PI) / 3; fan.add(bl); }
-    fan.position.set(x, 5.09, 0.1); world.add(fan); fans.push(fan);
+    fan.position.set(x, 5.09, -0.45); world.add(fan); fans.push(fan);
   });
   // Antena com luz piscando
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 8), condMat); mast.position.set(-0.95, 5.27, -0.5); world.add(mast);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.9, 8), condMat); mast.position.set(-1.15, 5.27, -0.7); world.add(mast);
   const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
-  beacon.position.set(-0.95, 5.74, -0.5); world.add(beacon);
+  beacon.position.set(-1.15, 5.74, -0.7); world.add(beacon);
 
   // Reservatório de água com bomba (hidráulica)
   const tankMat = thermal(new THREE.MeshStandardMaterial({ color: 0x2b6cb0, metalness: 0.5, roughness: 0.3, emissive: 0x0a2a55, emissiveIntensity: 0.6 }), U);
@@ -187,6 +222,24 @@ export function mountHero(host) {
   const flowTex = glowTexture('120,200,255');
   const flow = new THREE.Sprite(new THREE.SpriteMaterial({ map: flowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   flow.scale.set(0.3, 0.3, 1); world.add(flow);
+
+  // Letreiro "SOS HOME" no topo do prédio, de frente e de lado
+  const signTex = signTexture();
+  const signMat = new THREE.MeshBasicMaterial({ map: signTex, toneMapped: false });
+  const signFront = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.575), signMat);
+  signFront.position.set(-0.55, 5.25, 0.62); world.add(signFront);
+  const signBack = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0x0b1b30, metalness: 0.7, roughness: 0.3 }));
+  signBack.position.set(-0.55, 5.25, 0.59); world.add(signBack);
+  [-1.5, 0.4].forEach((x) => { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.45, 0.05), signBack.material); leg.position.set(x, 4.98, 0.56); world.add(leg); });
+  const signGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('255,120,30'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 }));
+  signGlow.position.set(-0.55, 5.25, 0.5); signGlow.scale.set(4.2, 1.8, 1); world.add(signGlow);
+
+  // Faixa com o nome girando em volta da base
+  const bandTex = bandTexture();
+  bandTex.repeat.set(2, 1);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(4.85, 4.85, 0.34, 160, 1, true),
+    new THREE.MeshBasicMaterial({ map: bandTex, transparent: true, side: THREE.FrontSide, depthWrite: false, toneMapped: false }));
+  band.position.y = 0.32; world.add(band);
 
   // Faixa da varredura térmica: anel em volta das construções
   const scanGroup = new THREE.Group();
@@ -221,7 +274,7 @@ export function mountHero(host) {
 
   // Etiquetas holográficas (HTML) presas a pontos do prédio
   const tags = [
-    { p: new THREE.Vector3(-0.55, 5.15, 0.1), t: 'Climatização', s: 'PMOC em dia', c: 'b' },
+    { p: new THREE.Vector3(0.25, 4.95, -0.45), t: 'Climatização', s: 'PMOC em dia', c: 'b' },
     { p: new THREE.Vector3(1.35, 0.65, 1.18), t: 'Quadro elétrico', s: 'Termografia FLIR', c: 'o', pulse: true },
     { p: new THREE.Vector3(0.46, 2.7, 0.3), t: 'Relatório', s: 'Fotos + checklist', c: 'g', wide: true },
     { p: new THREE.Vector3(-2.55, 1.15, 1.15), t: 'Hidráulica', s: 'Reservatório e bombas', c: 'b', wide: true },
@@ -282,6 +335,8 @@ export function mountHero(host) {
       b.position.set(d.x, d.y, d.z); b.material.opacity = Math.sin((d.y / 5.6) * Math.PI);
     });
     stars.rotation.y = t * 0.01;
+    bandTex.offset.x = -t * 0.02;
+    signGlow.material.opacity = 0.42 + Math.sin(t * 1.6) * 0.12;
     flow.position.set(-2.5 + ((t * 0.6) % 1) * 1.0, 0.25, 1.15);
 
     composer.render();

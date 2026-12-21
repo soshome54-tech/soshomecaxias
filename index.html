@@ -190,7 +190,15 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,106,0,.4);background:rgba(255,106,0,.1);color:#ffb27a;font-weight:700;font-size:.85rem}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,106,0,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
-.hero h1{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:800;margin-top:20px}
+.brand-h1{margin-top:20px}
+.brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px)}
+.brand-mark{flex:none;width:clamp(58px,7vw,88px);height:clamp(58px,7vw,88px);border-radius:28%;background:linear-gradient(140deg,#ffb04a,#ff6a00 45%,#e83a00);display:grid;place-items:center;box-shadow:0 18px 44px -14px rgba(255,106,0,.95),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden;animation:icfloat 5s ease-in-out infinite}
+.brand-mark::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;animation:shine 4.5s ease-in-out infinite}
+.brand-mark svg{width:58%;height:58%;position:relative}
+.brand-name{display:block;font:800 clamp(3.2rem,8vw,6.2rem)/.95 Sora,sans-serif;letter-spacing:-.03em;color:#fff}
+.brand-sub{display:block;margin-top:18px;font:700 clamp(1.35rem,2.4vw,2rem)/1.2 Sora,sans-serif;color:#e9f0f8;max-width:22ch}
+.slogan{margin-top:14px;font:800 clamp(1.05rem,1.6vw,1.25rem) Sora,sans-serif;color:var(--orange2);letter-spacing:.01em}
+
 .hero .lead{font-size:1.15rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:.92rem}
@@ -455,8 +463,12 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="hero-txt">
       <span class="pill rv"><span class="dot"></span>Caxias do Sul · Serra Gaúcha / RS</span>
-      <h1 data-word-reveal>Sua operação não pode <span class="grad">parar.</span></h1>
-      <p class="lead rv" style="--d:2">Facilities e manutenção predial para empresas e condomínios. Contratos de preventiva e corretiva com PMOC, termografia FLIR, relatório mensal, nota fiscal e SLA em contrato — com atendimento local e responsável técnico que você conhece pelo nome.</p>
+      <h1 class="brand-h1">
+        <span class="brand rv" style="--d:1"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M10 19v-5h4v5"/></svg></span><span class="brand-name">SOS <span class="grad">HOME</span></span></span>
+        <span class="brand-sub rv" style="--d:2">Manutenção predial e facilities para condomínios e empresas</span>
+      </h1>
+      <p class="slogan rv" style="--d:3">Sua operação não pode parar.</p>
+      <p class="lead rv" style="--d:4">Em Caxias do Sul e na Serra Gaúcha: contratos de preventiva e corretiva com PMOC, termografia FLIR, relatório mensal, nota fiscal e SLA em contrato — com atendimento local e responsável técnico que você conhece pelo nome.</p>
       <div class="cta rv" style="--d:3">
         <a class="btn btn-o" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Quero%20uma%20proposta%20comercial%20da%20SOS%20Home%20para%20minha%20empresa%2Fcondom%C3%ADnio." target="_blank" rel="noopener">Pedir proposta comercial <span class="arrow">→</span></a>
         <a class="btn btn-g" href="#contratos">Ver contratos preventivos</a>
