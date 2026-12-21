@@ -115,7 +115,8 @@
   --navy:#030a15;--deep:#07182e;--deep2:#0c2a4d;--blue:#1d6fb8;--blue-l:#4aa3e8;
   --orange:#ff6a00;--orange2:#ff8a1e;--amber:#ffb400;--wa:#1eb85a;--wa-d:#128a43;
   --bg:#ffffff;--bg2:#f3f6fa;--card:#ffffff;--ink:#0b1726;--muted:#4d6177;--line:#dde6f0;
-  --sh:0 18px 40px -22px rgba(3,10,21,.35);
+  --sh:0 0 0 1px rgba(0,0,0,.06),0 1px 1px -.5px rgba(0,0,0,.06),0 3px 3px -1.5px rgba(0,0,0,.06),0 6px 6px -3px rgba(0,0,0,.06),0 12px 12px -6px rgba(0,0,0,.06),0 24px 24px -12px rgba(0,0,0,.06);
+  --sh-lg:0 2.8px 2.2px rgba(0,0,0,.034),0 6.7px 5.3px rgba(0,0,0,.048),0 12.5px 10px rgba(0,0,0,.06),0 22.3px 17.9px rgba(0,0,0,.072),0 41.8px 33.4px rgba(0,0,0,.086),0 100px 80px rgba(0,0,0,.12);
   --r:18px;--wrap:1240px;
   color-scheme:light dark;
 }
@@ -299,7 +300,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 /* thermography */
 .termo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
 @media(max-width:860px){.termo{grid-template-columns:minmax(0,1fr)}}
-.termo figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh)}
+.termo figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh-lg)}
 .termo figure img{width:100%;height:100%;object-fit:cover}
 .feat{display:grid;gap:14px;margin:26px 0}
 .feat li{display:flex;gap:14px;align-items:flex-start}
@@ -313,7 +314,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .rep-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .rep-list b{display:block;font-size:.98rem}
 .rep-list span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px;line-height:1.5}
-.doc{background:#fff;color:#0b1726;border-radius:20px;box-shadow:0 30px 60px -30px rgba(3,10,21,.5);border:1px solid #dde6f0;overflow:hidden;font-size:.9rem}
+.doc{background:#fff;color:#0b1726;border-radius:20px;box-shadow:var(--sh-lg);border:1px solid #dde6f0;overflow:hidden;font-size:.9rem}
 .doc-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--deep);color:#fff}
 .doc-h b{font-family:Sora,sans-serif;display:block}
 .doc-h small{color:#a9bed3}
@@ -452,6 +453,38 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   .dot{animation:none}
   .btn,.bar i{transition:none}
 }
+
+/* MengTo: marquee-loop (faixa do topo) */
+.strip{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip ul{width:max-content;max-width:none;padding-left:26px}
+.strip.loop ul{animation:mq 38s linear infinite}
+.strip.loop:hover ul{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.strip li+li::before,.strip.loop li::before{content:"•";color:var(--orange2);margin-right:26px}
+.strip li:first-child::before{content:none}
+.strip.loop li:first-child::before{content:"•"}
+
+/* MengTo: staggered-word-reveal (títulos) */
+.js [data-word-reveal]:not(.is-ready){opacity:0}
+.wr{display:inline-block;opacity:0;transform:translate3d(0,20px,0);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*.07s)}
+.is-visible .wr{opacity:1;transform:none}
+
+/* MengTo: gradient-border-flashlight (cartões, só com mouse) */
+.fl-on{position:relative}
+.fl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;z-index:1;
+  background:radial-gradient(255px circle at var(--x) var(--y),rgba(255,138,30,.10),transparent 70%)}
+.fl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:radial-gradient(255px circle at var(--x) var(--y),rgba(255,138,30,.9),rgba(255,138,30,.35) 40%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fl.lit{opacity:1}
+@media (forced-colors:active){.fl{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .strip.loop ul{animation:none}
+  .js [data-word-reveal]:not(.is-ready),.wr{opacity:1;transform:none;transition:none}
+  .fl{transition:none}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -459,7 +492,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="strip" aria-label="Destaques">
-  <ul>
+  <ul id="stripTrack">
     <li>Facilities para empresas</li><li>PMOC em dia</li><li>Termografia FLIR</li><li>Caxias do Sul + Serra Gaúcha</li><li>Relatório por visita</li><li>Nota fiscal</li><li>Contrato com SLA</li>
   </ul>
 </div>
@@ -498,7 +531,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="hero-copy">
       <a class="emerg" href="https://wa.me/5554996960909?text=EMERG%C3%8ANCIA%20na%20empresa%2Fcondom%C3%ADnio%3A%20preciso%20de%20atendimento%20urgente.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span> Emergência na operação? Chama no WhatsApp →</a>
       <span class="loc">Caxias do Sul — Serra Gaúcha / RS</span>
-      <h1>Sua operação não pode <span>parar.</span></h1>
+      <h1 data-word-reveal>Sua operação não pode <span>parar.</span></h1>
       <p class="lead">Facilities e manutenção predial para empresas e condomínios. Contratos recorrentes de preventiva e corretiva com PMOC, termografia FLIR, relatório mensal, nota fiscal e SLA em contrato — padrão de grande operadora, com atendimento local e responsável técnico que você conhece pelo nome.</p>
       <div class="cta">
         <a class="btn btn-wa" href="https://wa.me/5554996960909?text=Ol%C3%A1!%20Quero%20uma%20proposta%20comercial%20da%20SOS%20Home%20para%20minha%20empresa%2Fcondom%C3%ADnio." target="_blank" rel="noopener">Pedir proposta comercial</a>
@@ -531,7 +564,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="head rv">
       <div>
         <span class="kick">Por segmento</span>
-        <h2 id="seg-h">Feito para quem responde pela operação</h2>
+        <h2 data-word-reveal id="seg-h">Feito para quem responde pela operação</h2>
         <p class="lead">Cada tipo de operação tem um risco diferente. O contrato é montado pelo seu perfil — não é pacote genérico.</p>
       </div>
       <a class="link" href="#orcamento">Montar meu plano →</a>
@@ -574,7 +607,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   <div class="wrap why">
     <div class="rv">
       <span class="kick">Por que preventiva</span>
-      <h2 id="man-h" style="margin-top:8px">Manutenção tratada como operação, não como improviso</h2>
+      <h2 data-word-reveal id="man-h" style="margin-top:8px">Manutenção tratada como operação, não como improviso</h2>
       <p class="lead">Falha predial quase nunca é surpresa: ela avisa semanas antes — no disjuntor que desarma, no quadro que esquenta, no PMOC que venceu. Quem tem contrato preventivo corrige no horário comercial. Quem não tem, paga emergência.</p>
       <ul class="points">
         <li><i aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i><b>Custo previsível</b><span>Mensalidade de contrato no lugar de emergência cara e parada não planejada.</span></li>
@@ -601,7 +634,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="head rv">
       <div>
         <span class="kick">Frentes de atuação</span>
-        <h2 id="svc-h">Serviços prediais e industriais</h2>
+        <h2 data-word-reveal id="svc-h">Serviços prediais e industriais</h2>
         <p class="lead">Filtre pelo perfil da sua operação. Ao pedir proposta a partir de um serviço, ele já vai preenchido no formulário e na mensagem do WhatsApp.</p>
       </div>
     </div>
@@ -715,7 +748,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="head rv">
       <div>
         <span class="kick">Contratos recorrentes</span>
-        <h2 id="planos-h">Um plano para cada tipo de operação</h2>
+        <h2 data-word-reveal id="planos-h">Um plano para cada tipo de operação</h2>
         <p class="lead">Em vez de apagar incêndio a cada falha, sua empresa ou condomínio passa a ter rotina preventiva programada, registro de tudo que foi feito e responsável técnico com prazo definido em contrato.</p>
       </div>
       <span class="note-price">Valor sob consulta · após vistoria técnica</span>
@@ -770,7 +803,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <figure class="rv"><img src="img/termografia-quadro.webp" width="820" height="1093" alt="Imagem termográfica real de quadro elétrico inspecionado pela SOS Home" loading="lazy" decoding="async"><figcaption class="ph-tag">Foto real de serviço</figcaption></figure>
     <div class="rv">
       <span class="kick">Tecnologia de diagnóstico</span>
-      <h2 id="termo-h" style="margin-top:8px">Termografia: enxergar a falha antes que ela pare a sua operação</h2>
+      <h2 data-word-reveal id="termo-h" style="margin-top:8px">Termografia: enxergar a falha antes que ela pare a sua operação</h2>
       <p class="lead">Conexão frouxa, sobrecarga e disjuntor no limite esquentam semanas antes de queimar. A inspeção com câmera termográfica FLIR localiza esses pontos sem desligar a instalação — e o gestor recebe laudo escrito com imagens térmicas, pontos críticos e prioridade de correção.</p>
       <ul class="feat">
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Sem desligar nada:</b> inspeção com a instalação em operação normal.</span></li>
@@ -787,7 +820,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   <div class="wrap rep">
     <div class="rv">
       <span class="kick">Diferencial SOS Home</span>
-      <h2 id="rep-h" style="margin-top:8px">Relatório técnico em cada atendimento</h2>
+      <h2 data-word-reveal id="rep-h" style="margin-top:8px">Relatório técnico em cada atendimento</h2>
       <p class="lead">Não é um recibo de visita. Todo atendimento da SOS Home — avulso ou de contrato — termina em um relatório técnico completo, gerado pelo nosso sistema de gestão de manutenção. É o documento que o síndico apresenta na assembleia, a administradora arquiva no dossiê do condomínio e o gestor usa para auditar o que foi pago.</p>
       <ul class="rep-list">
         <li><b>Identificação completa</b><span>Cliente, local da intervenção e responsável presente no atendimento, registrados no documento.</span></li>
@@ -839,7 +872,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="head rv">
       <div>
         <span class="kick">Como funciona</span>
-        <h2 id="proc-h">Do primeiro contato ao contrato em 4 passos</h2>
+        <h2 data-word-reveal id="proc-h">Do primeiro contato ao contrato em 4 passos</h2>
         <p class="lead">Sem enrolação: você chama no WhatsApp, a vistoria levanta a instalação, a proposta chega com escopo e valor fechados e a rotina preventiva entra no calendário.</p>
       </div>
     </div>
@@ -862,7 +895,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="head rv">
       <div>
         <span class="kick">Checklist do gestor</span>
-        <h2 id="check-h">Sua operação está operando no risco?</h2>
+        <h2 data-word-reveal id="check-h">Sua operação está operando no risco?</h2>
         <p class="lead">Você é síndico, administradora ou gestor de infraestrutura? Marque os sinais que já aparecem no seu prédio ou empresa. O resultado monta sozinho a mensagem do WhatsApp para pedir a vistoria técnica.</p>
       </div>
     </div>
@@ -895,7 +928,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
     <div class="tech">
       <div class="rv">
         <span class="kick">Responsável técnico</span>
-        <h2 id="conf-h" style="margin-top:8px">Um responsável técnico, não um rodízio de terceiros</h2>
+        <h2 data-word-reveal id="conf-h" style="margin-top:8px">Um responsável técnico, não um rodízio de terceiros</h2>
         <p class="lead">Quem atende, executa e assina os relatórios é o próprio Rodrigo Bridi — desde 1995 em obra e manutenção preventiva, e também em facilities, incluindo gestão regional de facilities de rede varejista com cerca de dez lojas. Interlocutor único e histórico completo da sua instalação.</p>
         <h3 style="margin-top:36px">Galeria de trabalhos</h3>
         <p class="lead" style="margin-top:8px">Fotos de serviços reais executados pela SOS Home: ar-condicionado, higienização e quadros elétricos. Para ver mais trabalhos e referências, chama no WhatsApp.</p>
@@ -928,7 +961,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   <div class="wrap area">
     <div class="rv">
       <span class="kick">Onde atendemos</span>
-      <h2 id="area-h" style="margin-top:8px">Base em Caxias do Sul, contratos em toda a Serra Gaúcha</h2>
+      <h2 data-word-reveal id="area-h" style="margin-top:8px">Base em Caxias do Sul, contratos em toda a Serra Gaúcha</h2>
       <p class="lead">Atendimento em toda a Serra Gaúcha — incluindo o polo industrial da região. Serviços programados e contratos recorrentes também são avaliados para cidades vizinhas.</p>
       <ul class="cities">
         <li>Caxias do Sul</li><li>Farroupilha</li><li>Bento Gonçalves</li><li>Garibaldi</li><li>Carlos Barbosa</li><li>Flores da Cunha</li><li>São Marcos</li><li>Gramado</li><li>Canela</li><li>Nova Petrópolis</li>
@@ -947,7 +980,7 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   <div class="wrap ff">
     <div id="duvidas" class="rv">
       <span class="kick">Perguntas de síndicos e gestores</span>
-      <h2 id="faq-h" style="margin:8px 0 18px">Dúvidas frequentes</h2>
+      <h2 data-word-reveal id="faq-h" style="margin:8px 0 18px">Dúvidas frequentes</h2>
       <details><summary>Como funciona o contrato de manutenção recorrente?</summary><p>Começa com uma vistoria técnica da instalação. A partir dela, é montado um plano com calendário de visitas preventivas, checklist por sistema, PMOC quando aplicável, termografia periódica e relatório fotográfico de cada visita. O contrato define escopo, prazo de atendimento para emergências e faturamento mensal.</p></details>
       <details><summary>Vocês emitem nota fiscal e trabalham com contrato?</summary><p>Sim. Para condomínios e empresas, o trabalho é formalizado em contrato, com nota fiscal em todos os serviços e relatórios das visitas. É o formato pensado para síndicos e gestores que precisam prestar contas.</p></details>
       <details><summary>O que vem no relatório técnico de cada atendimento?</summary><p>Identificação do cliente e do local, ativo atendido com TAG, condições do atendimento, diagnóstico e escopo executado, checklist operacional auditado item a item, peças e insumos aplicados e evidências fotográficas do antes, durante e depois — com data e hora, além das imagens de termografia quando aplicável. O relatório fecha com termo de aceite assinado digitalmente pelo cliente e pelo responsável técnico, e traz QR Code para verificar a autenticidade do documento e os certificados de capacitação (NR-10, NR-35 e ASO). É a prova do serviço para síndicos, administradoras e gestores.</p></details>
@@ -1103,6 +1136,73 @@ footer .base{border-top:1px solid #1f3a5a;margin-top:40px;padding-top:20px;displ
   };
   chks.forEach(c => c.addEventListener('change', updateCheck));
   updateCheck();
+
+
+  // MengTo: marquee-loop
+  const strip = document.querySelector('.strip'), track = document.getElementById('stripTrack');
+  if (track && !reduce) {
+    [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    strip.classList.add('loop');
+  }
+
+  // MengTo: staggered-word-reveal (mantém spans internos, como o laranja do título)
+  const heads = [...document.querySelectorAll('[data-word-reveal]')];
+  const split = el => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span');
+            w.className = 'wr'; w.setAttribute('aria-hidden', 'true');
+            w.style.setProperty('--i', i++); w.textContent = part;
+            frag.appendChild(w);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1) walk(ch);
+      });
+    };
+    walk(el);
+    el.classList.add('is-ready');
+  };
+  if (reduce || !('IntersectionObserver' in window)) {
+    heads.forEach(h => h.classList.add('is-ready', 'is-visible'));
+  } else {
+    const wio = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); o.unobserve(e.target); } }), {threshold: .2, rootMargin: '0px 0px -10% 0px'});
+    heads.forEach(h => { split(h); wio.observe(h); });
+  }
+
+  // MengTo: gradient-border-flashlight (só em telas com mouse)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const R = 255, lights = [];
+    document.querySelectorAll('.card, .svc, .plan, .points li, .steps li, .rep-list li, .facts li').forEach(el => {
+      const f = document.createElement('span');
+      f.className = 'fl'; f.setAttribute('aria-hidden', 'true');
+      el.classList.add('fl-on'); el.appendChild(f); lights.push([el, f]);
+    });
+    let px = -1e4, py = -1e4, raf = 0;
+    const paint = () => {
+      raf = 0;
+      const rects = lights.map(([el]) => el.getBoundingClientRect());
+      lights.forEach(([, f], k) => {
+        const r = rects[k], x = px - r.left, y = py - r.top;
+        const dx = Math.max(0, -x, x - r.width), dy = Math.max(0, -y, y - r.height);
+        const lit = Math.hypot(dx, dy) < R;
+        if (lit) { f.style.setProperty('--x', x + 'px'); f.style.setProperty('--y', y + 'px'); }
+        f.classList.toggle('lit', lit);
+      });
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; ask(); }, {passive: true});
+    window.addEventListener('scroll', ask, {passive: true});
+    const off = () => { px = py = -1e4; ask(); };
+    document.addEventListener('pointerleave', off);
+    window.addEventListener('blur', off);
+  }
 
   // quote form -> WhatsApp
   const val = id => document.getElementById(id).value.trim();
