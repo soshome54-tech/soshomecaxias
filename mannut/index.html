@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANNUT: gestão de manutenção e ordens de serviço</title>
+<meta name="description" content="MANNUT organiza a empresa de manutenção: orçamento por voz, aprovação por link com Pix, OS com fotos e assinatura, PMOC e resultados. Com o FinFlow para o financeiro. Teste 7 dias grátis.">
+<meta name="claude:search" content="Site de vendas do MANNUT, sistema de gestão de manutenção e ordens de serviço para empresas e prestadores de serviço, com uma seção do FinFlow, o módulo financeiro. Página escura com laranja e verde, um celular desenhado mostrando uma OS, lista de recursos, passos, planos com preço sob consulta e dúvidas frequentes. Parecido com uma landing page de software para equipes de campo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F3EF,#0B0B0D);--card:light-dark(#FFFFFF,#15171B);--line:light-dark(#E2DED6,#262930);
+--ink:light-dark(#0B0B0D,#F5F3EF);--soft:light-dark(#4A4F57,#A9AEB6);
+--or:light-dark(#C2410C,#F26A1B);--orb:#F26A1B;--gr:light-dark(#006948,#2BD68F);--nut:light-dark(#0B0B0D,#F5F3EF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:21px;line-height:1.2;letter-spacing:0}
+p{margin:0}a{color:var(--or)}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.band{padding:104px 0}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:28px;height:72px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{color:var(--soft);text-decoration:none}.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:0;font-size:16px}
+.btn.or{background:var(--orb);color:#0B0B0D}.btn.or:hover{background:#FF8A4C}
+.btn.gh{border:1px solid var(--line);color:var(--ink)}.btn.gh:hover{border-color:var(--soft)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+:focus-visible{outline:3px solid var(--orb);outline-offset:3px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+.lead{font-size:20px;color:var(--soft);max-width:560px;margin-top:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:var(--soft);padding:0;list-style:none}
+.checks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:middle}
+.stage{position:relative;display:grid;place-items:center;min-height:620px}
+.stage>svg.bgm{position:absolute;width:118%;max-width:640px;opacity:.10}
+.phone{position:relative;width:310px;border-radius:44px;background:#0B0B0D;border:10px solid #22252B;padding:22px 16px 20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);color:#F5F3EF;font-size:13px;transform:rotate(-3deg)}
+.phone .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.os{background:#15171B;border-radius:18px;padding:14px;margin-top:10px}
+.os b{display:block;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#F26A1B;color:#0B0B0D}
+.tag.g{background:#2BD68F}.tag.n{background:#2A2D33;color:#C9CDD3}
+.os .ln{display:flex;justify-content:space-between;color:#A9AEB6;margin-top:6px}
+.sig{height:46px;border-radius:10px;border:1px dashed #3A3E46;margin-top:8px;display:grid;place-items:center;color:#8A9099;font-size:12px}
+.note{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
+.seg{border-block:1px solid var(--line);padding:22px 0}
+.seg .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;color:var(--soft);font-weight:600;font-size:16px}
+.head{max-width:720px;margin-bottom:48px}.head p{color:var(--soft);font-size:19px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card p{color:var(--soft);margin-top:10px;font-size:16px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--orb) 16%,transparent);color:var(--or);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps .card h3::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orb);color:#0B0B0D;font-size:18px;margin-bottom:18px}
+.cli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.list li{padding-left:30px;position:relative;color:var(--soft)}
+.list li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
+.fin{background:light-dark(#E8F4EE,#0F1A15);border-block:1px solid light-dark(#CFE6DA,#1C2E25)}
+.fin .ico{background:color-mix(in srgb,#2BD68F 18%,transparent);color:var(--gr)}
+.fin .list li::before{border-color:var(--gr)}
+.fin .card{background:light-dark(#FFFFFF,#121F19);border-color:light-dark(#CFE6DA,#1F3328)}
+.finhead{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.fin .kpi{background:light-dark(#FFFFFF,#121F19);border-color:light-dark(#CFE6DA,#1F3328)}
+.kpi span{font-size:13px;color:var(--soft)}.kpi b{display:block;font:700 26px/1.2 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plan{border-radius:24px;padding:34px;border:2px solid var(--or);background:var(--card)}
+.plan.f{border-color:var(--gr)}
+.price{font:700 34px/1.1 "Space Grotesk",sans-serif;margin:14px 0 4px}
+.tbd{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;background:light-dark(#FDE8D9,#3A2414);color:var(--or)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:20px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--soft);padding-bottom:20px}
+.cta{border-radius:32px;padding:64px 40px;text-align:center;background:#15171B;color:#F5F3EF;border:1px solid #262930}
+.cta p{color:#A9AEB6;margin:16px auto 30px;max-width:560px}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(--soft)}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;justify-content:space-between}
+footer a{color:var(--soft)}
+@media(max-width:960px){.hero .w,.cli{grid-template-columns:minmax(0,1fr)}.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:560px}.top nav{display:none}}
+@media(max-width:620px){.grid,.steps,.plans,.kpis{grid-template-columns:minmax(0,1fr)}.band{padding:72px 0}.top .btn.gh{display:none}.phone{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="w">
+<a href="#topo" aria-label="MANNUT, início"><svg viewBox="0 0 824 200" style="height:34px;width:auto;display:block" aria-hidden="true"><path class="b" fill="var(--orb)"/><path class="n" fill="var(--nut)" fill-rule="evenodd"/><path class="m" fill="var(--orb)" fill-rule="evenodd" transform="translate(228 62)"/></svg></a>
+<nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#cliente">Área do cliente</a><a href="#finflow">FinFlow</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="btn gh sm" href="https://mannut.soshome54.workers.dev/login">Entrar</a>
+<a class="btn or sm" href="https://mannut.soshome54.workers.dev/cadastro">Testar grátis</a>
+</div>
+</header>
+
+<main id="topo">
+<section class="hero">
+<div class="w">
+<div>
+<h1>Do orçamento ao recebimento, com a OS no celular do técnico.</h1>
+<p class="lead">O MANNUT organiza a empresa de manutenção: orçamento por voz, aprovação do cliente por link com Pix, ordem de serviço com fotos e assinatura, PMOC, agenda e resultados. E o FinFlow cuida do financeiro.</p>
+<div class="acts"><a class="btn or" href="https://mannut.soshome54.workers.dev/cadastro">Testar 7 dias grátis</a><a class="btn gh" href="#recursos">Ver o que ele faz</a></div>
+<ul class="checks"><li>Sem cartão para testar</li><li>Instala no celular, sem loja</li><li>Funciona sem internet</li></ul>
+</div>
+<div class="stage">
+<svg class="bgm" viewBox="0 0 200 200" aria-hidden="true"><path class="b" fill="var(--orb)"/><path class="n" fill="var(--nut)" fill-rule="evenodd"/></svg>
+<div>
+<div class="phone" role="img" aria-label="Tela de exemplo do MANNUT com uma ordem de serviço em andamento">
+<div class="bar"><svg viewBox="0 0 824 200" style="height:22px;width:auto" aria-hidden="true"><path class="b" fill="#F26A1B"/><path class="n" fill="#F5F3EF" fill-rule="evenodd"/><path class="m" fill="#F26A1B" fill-rule="evenodd" transform="translate(228 62)"/></svg><span class="tag n">Hoje · 4 visitas</span></div>
+<div class="os"><span class="tag">Em andamento</span><b style="margin-top:8px">Troca de disjuntor do quadro geral</b><div class="ln"><span>Condomínio exemplo</span><span>08:30</span></div>
+<div class="ln"><span>Checklist</span><span>6 de 8</span></div><div class="ln"><span>Fotos antes e depois</span><span>4</span></div><div class="sig">Assinatura do cliente</div></div>
+<div class="os"><span class="tag g">Orçamento aprovado</span><b style="margin-top:8px">Higienização de 3 splits</b><div class="ln"><span>Pix enviado no link</span><span>R$ 540,00</span></div></div>
+<div class="os"><span class="tag n">PMOC</span><b style="margin-top:8px">12 equipamentos em dia</b><div class="ln"><span>Próxima visita</span><span>15/01</span></div></div>
+</div>
+<p class="note">Tela de exemplo, com dados fictícios</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="seg" aria-label="Para quem é"><div class="w"><span>Elétrica</span><span>Climatização e PMOC</span><span>Hidráulica</span><span>Manutenção predial</span><span>Condomínios</span><span>Facilities</span><span>Serralheria</span><span>Indústria</span></div></div>
+
+<section class="band" id="recursos">
+<div class="w">
+<div class="head"><h2>Tudo que a operação precisa, num lugar só.</h2><p>Feito por quem toca manutenção todo dia, para a equipe de campo e para quem cuida do escritório.</p></div>
+<div class="grid" id="feat"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="w">
+<div class="head"><h2>Três passos, sem papel.</h2></div>
+<div class="steps">
+<div class="card"><h3>Orce em segundos</h3><p>Fale ou digite o serviço. O MANNUT monta o orçamento com a sua tabela e você manda o link pelo WhatsApp.</p></div>
+<div class="card"><h3>Execute com prova</h3><p>O técnico abre a OS no celular, segue a rota do dia, faz o checklist, tira as fotos e colhe a assinatura.</p></div>
+<div class="card"><h3>Receba e fidelize</h3><p>Pix no link, laudo em PDF na hora e avaliação do cliente de 0 a 10 depois do serviço.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="cliente" style="padding-top:0">
+<div class="w cli">
+<div>
+<h2>O cliente acompanha sem ligar.</h2>
+<p class="lead">Cada cliente tem a sua área, com a marca da sua empresa em destaque, não a do MANNUT.</p>
+<ul class="list"><li>Vê as ordens de serviço dele e o andamento de cada uma.</li><li>Aprova orçamentos pelo celular, sem baixar nada e sem senha.</li><li>Recebe o laudo em PDF com fotos, checklist e assinatura.</li><li>Cada equipamento pode ter um QR Code com o histórico dele.</li></ul>
+</div>
+<div class="kpis" role="img" aria-label="Exemplo da área do cliente">
+<div class="kpi"><span>OS em andamento</span><b>2</b></div>
+<div class="kpi"><span>Orçamentos para aprovar</span><b>1</b></div>
+<div class="kpi"><span>Equipamentos no PMOC</span><b>12</b></div>
+<div class="kpi"><span>Último laudo</span><b>18/12</b></div>
+<p class="note" style="grid-column:1/-1">Exemplo, com dados fictícios</p>
+</div>
+</div>
+</section>
+
+<section class="band fin" id="finflow">
+<div class="w cli">
+<div>
+<div class="finhead"><svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><circle cx="50" cy="50" r="38" stroke="var(--gr)" stroke-width="10" fill="none"/><path d="M40 70V30H63M40 50H57" stroke="var(--nut)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="88" r="6.5" fill="var(--gr)"/></svg><span style="font:700 44px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--gr)">FinFlow</span></div>
+<h2>E o financeiro também, com o FinFlow.</h2>
+<p class="lead">O braço financeiro da família MANNUT. Entra com o mesmo login, já enxerga o que o MANNUT tem a receber e divide com ele os mesmos clientes e fornecedores.</p>
+<ul class="list"><li>Lançamentos, contas e cartões, com categorias.</li><li>Contas a pagar e a receber, dívidas e empréstimos.</li><li>Orçamento do mês, metas e investimentos.</li><li>Relatórios com DRE e planilhas em Excel.</li><li>Módulo adicional: você libera usuário por usuário.</li></ul>
+</div>
+<div class="kpis" role="img" aria-label="Exemplo do painel do FinFlow ligado ao MANNUT">
+<div class="kpi"><span>Recebido no mês</span><b style="color:var(--gr)">R$ 18.420</b></div>
+<div class="kpi"><span>Falta receber no mês</span><b>R$ 6.310</b></div>
+<div class="kpi"><span>Despesas no mês</span><b>R$ 7.985</b></div>
+<div class="kpi"><span>A receber do MANNUT</span><b>R$ 9.140</b></div>
+<p class="note" style="grid-column:1/-1">Exemplo, com valores fictícios</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="planos">
+<div class="w">
+<div class="head"><h2>Simples de contratar.</h2><p>Sete dias para testar tudo, sem cartão. O cadastro da empresa é conferido e liberado pela nossa equipe.</p></div>
+<div class="plans">
+<div class="plan"><h3>MANNUT</h3><p style="color:var(--soft)">Mensalidade por empresa</p><p class="price">Sob consulta</p>
+<ul class="list"><li>OS, agenda e clientes</li><li>Orçamento por voz e aprovação por link</li><li>PMOC, contratos e garantias</li><li>Resultados, notas por foto e backup</li></ul>
+<div class="acts"><a class="btn or" href="https://mannut.soshome54.workers.dev/cadastro">Começar teste de 7 dias</a></div></div>
+<div class="plan f"><h3>+ FinFlow</h3><p style="color:var(--soft)">Módulo financeiro adicional</p><p class="price">Sob consulta</p>
+<ul class="list"><li>Contas, cartões e categorias</li><li>Fluxo de caixa, orçamento e metas</li><li>Ligado ao financeiro do MANNUT</li><li>Mesmo login, liberado por usuário</li></ul>
+<div class="acts"><a class="btn gh" href="https://wa.me/5554996960909?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20MANNUT%20e%20o%20FinFlow">Consultar pelo WhatsApp</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="duvidas" style="padding-top:0">
+<div class="w" style="max-width:840px">
+<div class="head"><h2>Dúvidas frequentes</h2></div>
+<div id="faq"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="w">
+<div class="cta">
+<svg viewBox="0 0 200 200" width="96" height="96" aria-hidden="true"><path class="b" fill="#F26A1B"/><path class="n" fill="#F5F3EF" fill-rule="evenodd"/></svg>
+<h2 style="margin-top:22px">Sua equipe merece trabalhar sem papel.</h2>
+<p>Cadastre a empresa, aguarde a liberação e teste tudo por 7 dias. Dúvidas e suporte: <a href="mailto:mannut.app@gmail.com" style="color:#F26A1B">mannut.app@gmail.com</a>. WhatsApp: <a href="https://wa.me/5554996960909?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20MANNUT" style="color:#F26A1B">(54) 99696-0909</a></p>
+<a class="btn or" href="https://mannut.soshome54.workers.dev/cadastro">Cadastrar minha empresa</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="w">
+<span style="display:flex;align-items:center;gap:16px"><svg viewBox="0 0 824 200" style="height:30px;width:auto" aria-hidden="true"><path class="b" fill="var(--orb)"/><path class="n" fill="var(--nut)" fill-rule="evenodd"/><path class="m" fill="var(--orb)" fill-rule="evenodd" transform="translate(228 62)"/></svg>Manutenção inteligente</span>
+<span>MANNUT e FinFlow são fornecidos por SOS Home Caxias Ltda</span>
+<span style="display:flex;gap:20px"><a href="https://mannut.soshome54.workers.dev/termos">Termos de Uso</a><a href="https://mannut.soshome54.workers.dev/privacidade">Privacidade</a></span>
+</div>
+</footer>
+
+<script>
+{
+const B='M13.40 61.00Q13.40 56.00 17.73 58.50L95.67 103.50Q100.00 106.00 104.33 103.50L182.27 58.50Q186.60 56.00 186.60 61.00L186.60 151.00Q186.60 156.00 182.27 158.50L146.93 178.90Q142.60 181.40 142.60 176.40L142.60 132.40Q142.60 127.40 138.27 129.90L104.33 149.50Q100.00 152.00 95.67 149.50L61.73 129.90Q57.40 127.40 57.40 132.40L57.40 176.40Q57.40 181.40 53.07 178.90L17.73 158.50Q13.40 156.00 13.40 151.00Z',N='M95.67 8.50Q100.00 6.00 104.33 8.50L133.77 25.50Q138.11 28.00 138.11 33.00L138.11 67.00Q138.11 72.00 133.77 74.50L104.33 91.50Q100.00 94.00 95.67 91.50L66.23 74.50Q61.89 72.00 61.89 67.00L61.89 33.00Q61.89 28.00 66.23 25.50ZM85 50a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z',M='M0.00 2.50Q0.00 0.00 2.16 1.25L42.84 24.75Q45.00 26.00 47.16 24.75L87.84 1.25Q90.00 0.00 90.00 2.50L90.00 97.50Q90.00 100.00 87.50 100.00L68.50 100.00Q66.00 100.00 66.00 97.50L66.00 45.50Q66.00 43.00 63.83 44.24L47.17 53.76Q45.00 55.00 42.83 53.76L26.17 44.24Q24.00 43.00 24.00 45.50L24.00 97.50Q24.00 100.00 21.50 100.00L2.50 100.00Q0.00 100.00 0.00 97.50ZM108.50 100.00Q106.00 100.00 106.00 97.50L106.00 28.50Q106.00 26.00 108.16 24.74L146.84 2.26Q149.00 1.00 151.16 2.26L189.84 24.74Q192.00 26.00 192.00 28.50L192.00 97.50Q192.00 100.00 189.50 100.00L170.50 100.00Q168.00 100.00 168.00 97.50L168.00 82.50Q168.00 80.00 165.50 80.00L132.50 80.00Q130.00 80.00 130.00 82.50L130.00 97.50Q130.00 100.00 127.50 100.00ZM132.16 38.75Q130.00 40.00 130.00 42.50L130.00 56.50Q130.00 59.00 132.50 59.00L165.50 59.00Q168.00 59.00 168.00 56.50L168.00 42.50Q168.00 40.00 165.84 38.75L151.16 30.25Q149.00 29.00 146.84 30.25ZM208.00 2.50Q208.00 0.00 210.50 0.00L230.50 0.00Q233.00 0.00 234.38 2.09L268.62 53.91Q270.00 56.00 270.00 53.50L270.00 2.50Q270.00 0.00 272.50 0.00L291.50 0.00Q294.00 0.00 294.00 2.50L294.00 97.50Q294.00 100.00 291.50 100.00L271.50 100.00Q269.00 100.00 267.62 97.91L233.38 46.09Q232.00 44.00 232.00 46.50L232.00 97.50Q232.00 100.00 229.50 100.00L210.50 100.00Q208.00 100.00 208.00 97.50ZM310.00 2.50Q310.00 0.00 312.50 0.00L332.50 0.00Q335.00 0.00 336.38 2.09L370.62 53.91Q372.00 56.00 372.00 53.50L372.00 2.50Q372.00 0.00 374.50 0.00L393.50 0.00Q396.00 0.00 396.00 2.50L396.00 97.50Q396.00 100.00 393.50 100.00L373.50 100.00Q371.00 100.00 369.62 97.91L335.38 46.09Q334.00 44.00 334.00 46.50L334.00 97.50Q334.00 100.00 331.50 100.00L312.50 100.00Q310.00 100.00 310.00 97.50ZM412.00 2.50Q412.00 0.00 414.50 0.00L433.50 0.00Q436.00 0.00 436.00 2.50L436.00 57.50Q436.00 60.00 438.16 61.25L452.84 69.75Q455.00 71.00 457.16 69.75L471.84 61.25Q474.00 60.00 474.00 57.50L474.00 2.50Q474.00 0.00 476.50 0.00L495.50 0.00Q498.00 0.00 498.00 2.50L498.00 71.50Q498.00 74.00 495.84 75.26L457.16 97.74Q455.00 99.00 452.84 97.74L414.16 75.26Q412.00 74.00 412.00 71.50ZM510.00 2.50Q510.00 0.00 512.50 0.00L589.50 0.00Q592.00 0.00 592.00 2.50L592.00 19.50Q592.00 22.00 589.50 22.00L565.50 22.00Q563.00 22.00 563.00 24.50L563.00 97.50Q563.00 100.00 560.50 100.00L541.50 100.00Q539.00 100.00 539.00 97.50L539.00 24.50Q539.00 22.00 536.50 22.00L512.50 22.00Q510.00 22.00 510.00 19.50Z';
+document.querySelectorAll('path.b').forEach(p=>p.setAttribute('d',B));
+document.querySelectorAll('path.n').forEach(p=>p.setAttribute('d',N));
+document.querySelectorAll('path.m').forEach(p=>p.setAttribute('d',M));
+const ic={
+os:'<path d="M9 4h6v3H9zM6 6h2v14h8V6h2v15H6z"/><path d="m9 13 2 2 4-4"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s2 5-2 7M14 12c4 0 7 1 7 4s-5 2-7-2M12 14c0 4-1 7-4 7s-2-5 2-7M10 12c-4 0-7-1-7-4s5-2 7 2"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+off:'<path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+note:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/>'};
+const F=[
+['os','OS completa em campo','Checklist, fotos de antes e depois, assinatura do cliente, local e garantia. Laudo em PDF na hora.'],
+['mic','Orçamento por voz','Você fala o serviço e o MANNUT monta o orçamento com a sua tabela de preços.'],
+['link','Aprovação por link e Pix','O cliente aprova pelo celular, sem senha, e já recebe o Pix copia e cola com o valor certo.'],
+['fan','PMOC sem planilha','Climatização em dia, com plano, relatórios e histórico por equipamento e por cliente.'],
+['chart','Resultados de verdade','Custo real por OS, margem, ticket médio, avaliação dos clientes e comissão por técnico.'],
+['off','Funciona sem internet','Instalado no celular, continua funcionando no subsolo ou na obra e sincroniza quando o sinal volta.'],
+['note','Notas por foto','Fotografe a nota fiscal: o MANNUT lê os campos, você confere e a despesa entra na OS.'],
+['shield','Backup automático','Uma planilha com todos os dados da empresa vai para o e-mail do dono às segundas e quintas.'],
+['users','Equipe com níveis','Proprietário, Administrador, Financeiro, Técnico e Visualizador. Cada um vê só o que deve.']];
+document.getElementById('feat').innerHTML=F.map(([i,t,d])=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const Q=[
+['Preciso instalar alguma coisa?','Não. O MANNUT abre no navegador e pode ser instalado na tela inicial do celular, Android ou iPhone, sem loja. Instalado, funciona também sem internet.'],
+['Como funciona o teste grátis?','Você cadastra a empresa e a nossa equipe confere e libera. A partir da liberação são 7 dias com tudo aberto, sem cartão. Depois, é uma mensalidade.'],
+['Meus dados ficam seguros?','Cada empresa só enxerga os próprios dados, com nível de acesso por pessoa, conexão criptografada e cópia automática no e-mail do dono duas vezes por semana.'],
+['O cliente precisa baixar algo para aprovar?','Não. Ele recebe um link pelo WhatsApp, vê os itens, aprova e pode pagar pelo Pix copia e cola.'],
+['O FinFlow é obrigatório?','Não. Recebimentos, despesas e resultados já estão no MANNUT. O FinFlow é o módulo financeiro completo, contratado à parte e liberado por usuário.'],
+['Funciona com a agenda do Google?','Sim. As visitas do MANNUT podem ir para o Google Agenda da equipe.']];
+document.getElementById('faq').innerHTML=Q.map(([q,a],k)=>`<details${k?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
