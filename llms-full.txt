@@ -1,0 +1,83 @@
+# SOS Home — conteúdo completo do site
+
+> Manutenção para condomínios, clínicas, lojas e indústrias em Caxias do Sul (RS) e na Serra Gaúcha: elétrica, ar-condicionado, hidráulica, fachada e obra. Contrato, relatório com fotos e nota fiscal. Quem atende, executa e assina o relatório é Rodrigo Bridi, que trabalha com manutenção desde 1995.
+
+Site oficial: https://soshome54-tech.github.io/soshomecaxias/
+Texto preparado a partir do site em 23/12/2026.
+
+## Contato e atendimento
+
+- WhatsApp e telefone: (54) 99696-0909 (https://wa.me/5554996960909)
+- E-mail: soshome54@gmail.com
+- Instagram: @sos.homecaxias (https://www.instagram.com/sos.homecaxias)
+- Horário: segunda a sábado, das 8h às 18h30
+- Empresa: SOS Home Caxias Ltda, CNPJ 68.550.435/0001-43, Caxias do Sul, RS
+- Lema: Manutenções, projetos e obras
+- Google, conforme o site: nota 5,0 em 8 avaliações
+- Garantia: por escrito, na proposta ou na ordem de serviço, para a mão de obra. Os materiais seguem a garantia do fabricante.
+- Normas: NR-10 na elétrica e NR-35 em altura
+- As fotos do site são de serviços feitos pela SOS Home.
+
+## Onde atende
+
+Caxias do Sul, Farroupilha, Bento Gonçalves, Garibaldi, Carlos Barbosa, Flores da Cunha, São Marcos, Gramado, Canela e Nova Petrópolis. Residências são atendidas em Caxias do Sul e região, conforme a agenda; o foco são condomínios e empresas.
+
+## Quem atende
+
+Rodrigo Bridi atende, executa e assina o relatório. Trabalha com manutenção desde 1995 e já respondeu pela estrutura de cerca de dez lojas de uma rede de varejo. O cliente fala sempre com a mesma pessoa, que conhece a sua instalação.
+
+## Serviços
+
+1. Elétrica: quadros, disjuntores, DR, DPS, dimensionamento e correção de falhas em condomínios, comércios e indústrias, conforme a NR-10 e a NBR 5410.
+2. Ar-condicionado: instalação, limpeza, conserto e a rotina de PMOC para ambientes de uso coletivo.
+3. Termografia: a câmera térmica FLIR mostra a conexão que está esquentando antes de ela queimar, sem desligar a energia. O cliente recebe as imagens, os pontos críticos e o que corrigir primeiro.
+4. Hidráulica: vazamentos, prumadas, registros, bombas, pressurização e reservatórios.
+5. Fachada e altura: limpeza de vidros, vedação com PU e silicone e reparos em altura, com acesso por cordas ou plataforma, conforme a NR-35.
+6. Obra e pintura: reforma de salas e áreas comuns, adequação comercial, alvenaria leve, pintura e correção de infiltração.
+7. Portões e solda: solda, conserto e instalação de portões, grades, esquadrias e estruturas metálicas leves.
+8. Carregador de carro elétrico: instalação em garagens de condomínios e empresas, com circuito dedicado, proteções e estudo de carga.
+
+## Contrato de manutenção
+
+A instalação avisa semanas antes de parar: disjuntor que desarma, quadro que esquenta, bomba que faz barulho. O contrato existe para alguém estar lá quando ela avisa.
+
+- Visitas com data marcada: quadros elétricos, bombas, iluminação, registros e pontos críticos, com lista de verificação para cada sistema.
+- Ar-condicionado e quadros sob controle: limpeza, inspeção e registro do PMOC, exigido pela Lei 13.589/2018 em ambientes de uso coletivo, e termografia periódica dos quadros.
+- Emergência com prazo escrito: o prazo de resposta e o de atendimento ficam no contrato, e quem tem contrato passa na frente.
+- Uma conta por mês: faturamento mensal com nota fiscal e um relatório com tudo que foi feito e o que ainda precisa ser feito.
+
+O que muda para cada lugar:
+- Condomínios: verificação por bloco e área comum, e relatório mensal para a assembleia.
+- Clínicas e hospitais: PMOC em dia, atenção aos quadros críticos e trabalho fora do horário de pico.
+- Lojas e redes: elétrica e ar-condicionado em um contrato só, para uma ou várias lojas na Serra.
+- Indústrias: inspeção térmica periódica e histórico completo da instalação.
+
+Como começa:
+1. O cliente chama pelo WhatsApp, contando o que precisa.
+2. Vistoria no local: elétrica, ar, hidráulica e pontos críticos.
+3. Proposta por escrito com serviço, prazo e valor fechados.
+4. Visitas no calendário e relatório de cada uma.
+
+## Relatório de cada visita
+
+Toda visita termina em um relatório que o síndico leva para a assembleia e o gestor usa para conferir o que pagou. Vale para contrato e para serviço avulso. Ele traz:
+- O que foi encontrado e feito: diagnóstico e serviço, item por item
+- Qual equipamento: marca, modelo, local e histórico de cada um
+- O que foi verificado: lista de verificação com cada item conferido
+- Peças usadas: todas listadas, ou a anotação de que não houve
+- Fotos com data e hora: antes, durante e depois, e imagem térmica quando se aplica
+- Assinatura dos dois lados: do cliente e de quem executou, com QR Code para conferir o documento
+
+## Sinais de que o prédio precisa de manutenção (checklist do site)
+
+Disjuntor desarmando com frequência; quadro elétrico sem identificação ou sem inspeção recente; PMOC do ar-condicionado vencido ou inexistente; vazamento que sempre volta; ar-condicionado fraco ou barulhento; conta de luz subindo sem explicação; fachada com infiltração ou vedação velha; tudo só é resolvido na emergência.
+
+## Dúvidas frequentes
+
+- Quanto custa um contrato? Depende do tamanho e do estado da instalação. Primeiro vem a vistoria, depois a proposta com serviço, prazo e valor fechados.
+- Atendem emergência sem contrato? Sim, conforme a distância e a gravidade. Quem tem contrato tem prazo escrito e prioridade.
+- Emitem nota fiscal? Sim, em todos os serviços.
+- O que é PMOC? É o plano de manutenção do ar-condicionado, exigido pela Lei 13.589/2018 em ambientes de uso público e coletivo. Define a limpeza, a inspeção e o registro dos equipamentos.
+- A termografia precisa desligar a energia? Não. É feita com tudo funcionando, porque é assim que o aquecimento aparece.
+- Tem garantia? Sim, por escrito, para a mão de obra. Os materiais seguem a garantia do fabricante.
+- Atendem residência? Sim, em Caxias do Sul e região, conforme a agenda. O foco são condomínios e empresas.

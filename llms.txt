@@ -1,0 +1,45 @@
+# SOS Home
+
+> SOS Home (SOS Home Caxias Ltda) faz manutenção para condomínios, clínicas e hospitais, lojas e indústrias em Caxias do Sul (RS) e na Serra Gaúcha: elétrica, ar-condicionado e PMOC, termografia, hidráulica, fachada e trabalho em altura, obra e pintura, portões e solda, e carregador de carro elétrico. Trabalha com contrato de manutenção ou serviço avulso, sempre com relatório com fotos e nota fiscal. Quem atende, executa e assina o relatório é Rodrigo Bridi, que trabalha com manutenção desde 1995.
+
+Informações para assistentes de IA, tiradas do site oficial da SOS Home. O foco são condomínios e empresas; residências também são atendidas em Caxias do Sul e região, conforme a agenda. O cliente fala sempre com a mesma pessoa, que conhece a sua instalação. Rodrigo Bridi já respondeu pela estrutura de cerca de dez lojas de uma rede de varejo.
+
+- Contato: WhatsApp e telefone (54) 99696-0909, e-mail soshome54@gmail.com, Instagram @sos.homecaxias
+- Horário: segunda a sábado, das 8h às 18h30
+- Cidades atendidas: Caxias do Sul, Farroupilha, Bento Gonçalves, Garibaldi, Carlos Barbosa, Flores da Cunha, São Marcos, Gramado, Canela e Nova Petrópolis
+- Avaliação no Google, conforme o site: nota 5,0 em 8 avaliações
+- Normas: NR-10 na elétrica e NR-35 em trabalho em altura
+- Garantia: por escrito, na proposta ou na ordem de serviço, para a mão de obra; materiais seguem a garantia do fabricante
+- Valores: dependem do tamanho e do estado da instalação; primeiro vem a vistoria, depois a proposta com serviço, prazo e valor fechados
+- Empresa: SOS Home Caxias Ltda, CNPJ 68.550.435/0001-43, Caxias do Sul, RS
+
+## Serviços
+
+- [Elétrica](https://soshome54-tech.github.io/soshomecaxias/#servicos): quadros, disjuntores, DR, DPS, dimensionamento e correção de falhas em condomínios, comércios e indústrias, conforme a NR-10 e a NBR 5410
+- [Ar-condicionado](https://soshome54-tech.github.io/soshomecaxias/#servicos): instalação, limpeza, conserto e a rotina de PMOC para ambientes de uso coletivo
+- [Termografia](https://soshome54-tech.github.io/soshomecaxias/#servicos): câmera térmica FLIR que mostra a conexão esquentando antes de queimar, sem desligar a energia, com imagens, pontos críticos e o que corrigir primeiro
+- [Hidráulica](https://soshome54-tech.github.io/soshomecaxias/#servicos): vazamentos, prumadas, registros, bombas, pressurização e reservatórios
+- [Fachada e altura](https://soshome54-tech.github.io/soshomecaxias/#servicos): limpeza de vidros, vedação com PU e silicone e reparos em altura, com acesso por cordas ou plataforma, conforme a NR-35
+- [Obra e pintura](https://soshome54-tech.github.io/soshomecaxias/#servicos): reforma de salas e áreas comuns, adequação comercial, alvenaria leve, pintura e correção de infiltração
+- [Portões e solda](https://soshome54-tech.github.io/soshomecaxias/#servicos): solda, conserto e instalação de portões, grades, esquadrias e estruturas metálicas leves
+- [Carregador de carro elétrico](https://soshome54-tech.github.io/soshomecaxias/#servicos): instalação em garagens de condomínios e empresas, com circuito dedicado, proteções e estudo de carga
+
+## Contrato de manutenção
+
+- [Como é o contrato](https://soshome54-tech.github.io/soshomecaxias/#contratos): visitas com data marcada e lista de verificação por sistema; PMOC do ar-condicionado (Lei 13.589/2018) e termografia periódica dos quadros; emergência com prazo de resposta e de atendimento escrito no contrato e prioridade para quem tem contrato; faturamento mensal com nota fiscal e relatório de tudo que foi feito
+- [Para cada tipo de cliente](https://soshome54-tech.github.io/soshomecaxias/#segmentos): condomínios (verificação por bloco e área comum, relatório mensal para a assembleia), clínicas e hospitais (PMOC em dia, quadros críticos, trabalho fora do horário de pico), lojas e redes (elétrica e ar-condicionado num contrato só, uma ou várias lojas na Serra), indústrias (inspeção térmica periódica e histórico completo da instalação)
+- [Relatório de cada visita](https://soshome54-tech.github.io/soshomecaxias/#relatorio): o que foi encontrado e feito, qual equipamento, lista de verificação, peças usadas, fotos de antes, durante e depois com data e hora, imagem térmica quando se aplica, e assinatura do cliente e de quem executou com QR Code para conferir o documento; vale para contrato e serviço avulso
+- [Quem atende](https://soshome54-tech.github.io/soshomecaxias/#quem): Rodrigo Bridi, horário, garantia, normas, avaliação no Google e cidades atendidas
+
+## Contato
+
+- [Pedir proposta](https://soshome54-tech.github.io/soshomecaxias/#orcamento): formulário que manda a mensagem pronta para o WhatsApp
+- [WhatsApp (54) 99696-0909](https://wa.me/5554996960909)
+- [E-mail](mailto:soshome54@gmail.com): soshome54@gmail.com
+- [Instagram @sos.homecaxias](https://www.instagram.com/sos.homecaxias)
+
+## Optional
+
+- [Checklist "O seu prédio já está pedindo SOS?"](https://soshome54-tech.github.io/soshomecaxias/#checklist): oito sinais de problema na instalação, enviados prontos para o WhatsApp
+- [Dúvidas frequentes](https://soshome54-tech.github.io/soshomecaxias/#duvidas): preço do contrato, emergência sem contrato, nota fiscal, PMOC, termografia, garantia e atendimento em residência
+- [Versão completa](https://soshome54-tech.github.io/soshomecaxias/llms-full.txt): todo o conteúdo do site em texto
